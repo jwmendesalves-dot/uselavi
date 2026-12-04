@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UseLavi · Moda Feminina</title>
+<meta name="description" content="UseLavi, moda feminina. Uma história de amizade e um sonho que começou aos 15 anos.">
+<meta name="theme-color" content="#4A2E33">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter+Tight:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-2k.jpg">
+<style>
+:root{
+  --u:min(100vw/1155, 100svh/767);
+  --line:rgba(255,255,255,.26);
+  --glass:rgba(120,64,78,.30);
+  --gold:#E7C489;
+  --gold-deep:#A87A3E;
+  --blush:#F6D7D8;
+  --cream:#FBF4EF;
+  --ink:#4A2E33;
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Inter Tight", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#C99A9E}
+.hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-3;
+  animation:bgIn 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(74,40,48,.42) 0%, rgba(74,40,48,.12) 34%, rgba(74,40,48,0) 50%, rgba(74,40,48,.10) 66%, rgba(74,40,48,.44) 100%),
+    linear-gradient(0deg, rgba(60,30,38,.45) 0%, rgba(60,30,38,0) 32%),
+    linear-gradient(180deg, rgba(60,30,38,.30) 0%, rgba(60,30,38,0) 18%)}
+.grid{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.grid i{position:absolute;background:var(--line);animation:lineIn 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+.grid .v1{left:calc(200.6/1155*100%);top:0;bottom:0;width:1px;transform-origin:top}
+.grid .v2{left:calc(843.6/1155*100%);top:0;bottom:0;width:1px;transform-origin:top}
+.grid .h1{top:calc(405.2/767*100%);left:0;right:0;height:1px;transform-origin:left}
+.grid .top{top:calc(76*var(--u));left:0;right:0;height:1px;transform-origin:left}
+
+.watermark{position:absolute;left:50%;bottom:calc(-95*var(--u));transform:translateX(-50%);z-index:-1;
+  font:italic 500 calc(470*var(--u))/1 var(--serif);letter-spacing:-.02em;color:#fff;opacity:.16;
+  mix-blend-mode:soft-light;white-space:nowrap;pointer-events:none;animation:fadeIn 2s .6s both}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto 0;height:calc(76*var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 calc(36*var(--u))}
+.brand{display:flex;align-items:center;gap:calc(12*var(--u));animation:drop .8s .1s both}
+.brand img{width:calc(46*var(--u));height:calc(46*var(--u));border-radius:50%;box-shadow:0 4px 18px rgba(60,30,38,.25)}
+.brand span{font:italic 500 calc(30*var(--u))/1 var(--serif);letter-spacing:.01em}
+.nav__right{display:flex;align-items:center;gap:calc(26*var(--u))}
+.links{display:flex;list-style:none;font-size:calc(11.5*var(--u));letter-spacing:.2em;font-weight:500}
+.links li{padding:0 calc(18*var(--u));border-left:1px solid var(--line);animation:drop .8s both}
+.links li:first-child{border-left:0}
+.links li:nth-child(1){animation-delay:.2s}.links li:nth-child(2){animation-delay:.27s}.links li:nth-child(3){animation-delay:.34s}
+.links a{opacity:.92;transition:opacity .2s}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.icons{display:flex;gap:calc(10*var(--u))}
+.ibtn{width:calc(42*var(--u));height:calc(42*var(--u));min-width:36px;min-height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--glass);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:#fff;cursor:pointer;transition:transform .25s,background .25s;animation:drop .8s .42s both}
+.ibtn:nth-child(2){animation-delay:.49s}
+.ibtn:hover{transform:translateY(-2px);background:rgba(120,64,78,.5)}
+.ibtn svg{width:42%;height:42%}
+
+/* headline */
+.headline{position:absolute;left:calc(44*var(--u));top:calc(128*var(--u));max-width:calc(470*var(--u));
+  text-shadow:0 2px 30px rgba(70,35,45,.28)}
+.headline .l{display:block;overflow:hidden}
+.headline .l span{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.headline .sans{font:300 calc(60*var(--u))/1.04 var(--sans);letter-spacing:-.02em}
+.headline .serif{font:italic 500 calc(104*var(--u))/.98 var(--serif);letter-spacing:-.01em;padding-bottom:.08em}
+.headline .serif em{font-style:italic;color:#FFF1DC;text-shadow:0 2px 24px rgba(120,60,40,.35)}
+.headline .l:nth-child(1) span{animation-delay:.45s}
+.headline .l:nth-child(2) span{animation-delay:.6s}
+.headline .l:nth-child(3) span{animation-delay:.75s}
+
+/* right column */
+.season{position:absolute;left:calc(843.6/1155*100% + 30*var(--u));top:calc(118*var(--u));display:flex;align-items:center;gap:calc(12*var(--u));
+  font-size:calc(12*var(--u));letter-spacing:.24em;font-weight:500;animation:fadeUp .9s .9s both}
+.season svg{width:calc(26*var(--u));height:calc(26*var(--u));color:var(--gold);animation:spin 14s linear infinite}
+.side{position:absolute;left:calc(843.6/1155*100% + 30*var(--u));right:calc(36*var(--u));top:calc(445*var(--u));animation:fadeUp 1s 1.05s both}
+.side p{font:300 calc(15*var(--u))/1.6 var(--sans);opacity:.95;margin-bottom:calc(24*var(--u));text-shadow:0 1px 14px rgba(70,35,45,.35)}
+.cta{display:flex;align-items:center;gap:calc(10*var(--u))}
+.pill{display:inline-flex;align-items:center;height:calc(48*var(--u));min-height:40px;padding:0 calc(28*var(--u));border-radius:999px;background:#fff;color:var(--ink);
+  font-size:calc(13.5*var(--u));font-weight:500;letter-spacing:.02em;box-shadow:0 10px 30px rgba(60,30,38,.18);transition:transform .25s, box-shadow .25s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(60,30,38,.26)}
+.arrow{width:calc(48*var(--u));height:calc(48*var(--u));min-width:40px;min-height:40px;animation:none}
+.arrow:hover svg{transform:rotate(-45deg)}
+.arrow svg{transition:transform .3s}
+
+/* bottom-left */
+.newin{position:absolute;left:calc(44*var(--u));bottom:calc(40*var(--u));font-size:calc(12*var(--u));line-height:1.75;letter-spacing:.26em;font-weight:500;animation:fadeUp .9s 1.15s both}
+.newin b{color:var(--gold);font-weight:500}
+
+/* polaroid */
+.polaroid{position:absolute;left:calc(150*var(--u));top:calc(440*var(--u));width:calc(176*var(--u));padding:calc(10*var(--u)) calc(10*var(--u)) 0;background:#fffdf9;color:#5a3a3f;
+  box-shadow:0 24px 50px rgba(60,30,38,.35), 0 2px 6px rgba(60,30,38,.2);transform:rotate(-13deg);animation:polaroid 1.3s 1.2s cubic-bezier(.2,.8,.25,1.15) both}
+.polaroid img{aspect-ratio:4/5;width:100%;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+.polaroid figcaption{font:500 calc(22*var(--u))/1 "Caveat", cursive;text-align:center;padding:calc(10*var(--u)) 0 calc(12*var(--u))}
+.polaroid::before{content:"";position:absolute;top:calc(-12*var(--u));left:50%;width:calc(70*var(--u));height:calc(24*var(--u));transform:translateX(-50%) rotate(3deg);
+  background:rgba(246,215,216,.75);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.scroll{position:absolute;left:50%;bottom:calc(22*var(--u));transform:translateX(-50%);font-size:calc(10.5*var(--u));letter-spacing:.3em;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeIn 1s 1.6s both}
+.scroll::after{content:"";width:1px;height:calc(34*var(--u));background:linear-gradient(#fff,transparent);animation:drip 2s 2s ease-in-out infinite}
+
+/* ---------- HISTÓRIA ---------- */
+.story{position:relative;background:linear-gradient(180deg,var(--cream) 0%,#F8E6E4 100%);color:var(--ink);padding:clamp(80px,11vw,150px) clamp(20px,6vw,90px);overflow:hidden}
+.story__mark{position:absolute;right:-2vw;top:2vw;font:italic 500 clamp(140px,26vw,380px)/1 var(--serif);color:var(--gold-deep);opacity:.07;pointer-events:none;white-space:nowrap}
+.story__wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:center;position:relative}
+.arch{position:relative}
+.arch > img:not(.badge){width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch::after{content:"";position:absolute;inset:-14px;border:1px solid var(--gold-deep);opacity:.45;border-radius:999px 999px 26px 26px;pointer-events:none}
+.badge{position:absolute;right:-26px;bottom:42px;width:128px;height:128px;border-radius:50%;box-shadow:0 18px 40px rgba(74,46,51,.25);animation:float 6s ease-in-out infinite}
+.eyebrow{font-size:12px;letter-spacing:.3em;font-weight:500;color:var(--gold-deep);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+.story h2{font:500 clamp(40px,5vw,66px)/1.02 var(--serif);margin:18px 0 26px;letter-spacing:-.01em}
+.story h2 em{font-style:italic;background:linear-gradient(100deg,#C9A063,#8E6A35 60%,#C9A063);-webkit-background-clip:text;background-clip:text;color:transparent}
+.story p{font:300 17px/1.75 var(--sans);color:#5d4146;margin-bottom:16px;max-width:56ch}
+.story p strong{font-weight:500;color:var(--ink)}
+
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 34px}
+.timeline li{background:rgba(255,255,255,.65);border:1px solid rgba(168,122,62,.25);border-radius:18px;padding:18px 18px 20px;backdrop-filter:blur(6px)}
+.timeline .age{font:italic 500 38px/1 var(--serif);color:var(--gold-deep)}
+.timeline .age small{font-size:16px}
+.timeline .what{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:#5d4146}
+
+.sign{font:italic 500 26px/1.2 var(--serif);color:var(--ink);margin-top:10px}
+.sign span{display:block;font:500 34px/1 "Caveat",cursive;color:var(--gold-deep);margin-top:6px}
+
+.quote{background:var(--ink);color:#fff;text-align:center;padding:clamp(70px,9vw,120px) 24px;position:relative;overflow:hidden}
+.quote p{font:italic 400 clamp(30px,4.4vw,58px)/1.15 var(--serif);max-width:20ch;margin:0 auto}
+.quote p em{color:var(--gold)}
+.quote .heart{display:block;margin:0 auto 22px;width:34px;color:var(--gold)}
+.quote .pill{margin-top:38px;height:52px;padding:0 32px;font-size:14px}
+
+footer{background:#3B2429;color:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px clamp(20px,6vw,90px);font-size:13px;letter-spacing:.06em}
+footer .f-brand{display:flex;align-items:center;gap:12px;color:#fff}
+footer img{width:44px;height:44px;border-radius:50%}
+footer .f-brand span{font:italic 500 22px/1 var(--serif)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- keyframes ---------- */
+@keyframes bgIn{from{transform:scale(1.08);filter:blur(6px)}to{transform:scale(1);filter:none}}
+@keyframes lineIn{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes polaroid{0%{opacity:0;transform:translateY(-120px) rotate(8deg)}60%{opacity:1}100%{opacity:1;transform:rotate(-13deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
+
+/* ---------- phones (portrait) ---------- */
+@media (max-aspect-ratio:4/5), (max-width:700px){
+  :root{--m:calc(100vw/390)}
+  .hero__bg{object-position:52% 20%}
+  .hero::before{background:
+    linear-gradient(0deg, rgba(60,30,38,.78) 0%, rgba(60,30,38,.35) 38%, rgba(60,30,38,0) 58%),
+    linear-gradient(180deg, rgba(60,30,38,.40) 0%, rgba(60,30,38,0) 16%)}
+  .grid .v1{left:calc(22*var(--m))}.grid .v2{left:auto;right:calc(22*var(--m))}
+  .grid .h1{top:auto;bottom:calc(214*var(--m))}
+  .grid .top{top:calc(64*var(--m))}
+  .nav{height:calc(64*var(--m));padding:0 calc(16*var(--m))}
+  .brand img{width:38px;height:38px}
+  .brand span{font-size:24px}
+  .links{display:none}
+  .ibtn{width:38px;height:38px}
+  .headline{left:calc(34*var(--m));right:calc(34*var(--m));top:auto;bottom:calc(226*var(--m));max-width:none}
+  .headline .sans{font-size:calc(36*var(--m))}
+  .headline .serif{font-size:calc(62*var(--m))}
+  .season{left:auto;right:calc(34*var(--m));top:calc(82*var(--m));font-size:10px}
+  .season svg{width:20px;height:20px}
+  .side{left:calc(34*var(--m));right:calc(34*var(--m));top:auto;bottom:calc(46*var(--m))}
+  .side p{font-size:14px;margin-bottom:16px}
+  .pill{height:46px;font-size:14px;padding:0 24px}
+  .arrow{width:46px;height:46px}
+  .newin,.scroll{display:none}
+  .polaroid{left:auto;right:calc(8*var(--m));top:auto;bottom:calc(372*var(--m));width:calc(92*var(--m));padding:6px 6px 0}
+  .polaroid figcaption{font-size:15px;padding:6px 0 8px}
+  .polaroid::before{width:44px;height:16px;top:-8px}
+  .watermark{font-size:calc(250*var(--m));bottom:auto;top:calc(250*var(--m));opacity:.08}
+  .story__wrap{grid-template-columns:1fr}
+  .arch{max-width:420px;margin:0 auto 10px;width:88%}
+  .badge{width:96px;height:96px;right:-14px}
+  .timeline{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+}
+@media (max-height:620px) and (min-aspect-ratio:4/5){ .polaroid{display:none} }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" aria-label="UseLavi, moda feminina">
+  <img class="hero__bg" src="img/hero-2k.jpg" alt="Modelo de cabelo castanho ondulado com suéter rosa claro sob um céu rosa e dourado ao pôr do sol" fetchpriority="high">
+  <div class="grid" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="top"></i></div>
+  <div class="watermark" aria-hidden="true">Lavi</div>
+
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#" aria-label="UseLavi, início"><img src="img/logo.png" alt=""><span>UseLavi</span></a>
+    <div class="nav__right">
+      <ul class="links">
+        <li><a href="#colecao">LOJA</a></li>
+        <li><a href="#colecao">NOVIDADES</a></li>
+        <li><a href="#historia">NOSSA HISTÓRIA</a></li>
+      </ul>
+      <div class="icons">
+        <button class="ibtn" type="button" aria-label="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5c-2.2 4.6-9.2 9-9.2 9Z"/></svg></button>
+        <button class="ibtn" type="button" aria-label="Sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <h1 class="headline">
+    <span class="l"><span class="sans">Desde os 15,</span></span>
+    <span class="l"><span class="sans">um só sonho:</span></span>
+    <span class="l"><span class="serif"><em>Vestir Você</em></span></span>
+  </h1>
+
+  <div class="season"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0Z"/></svg>VERÃO 2027</div>
+
+  <div class="side" id="colecao">
+    <p>Peças femininas escolhidas a dedo, com conforto, qualidade e aquele toque que faz você se sentir linda no dia a dia e nos momentos especiais.</p>
+    <div class="cta">
+      <a class="pill" href="#colecao">Ver coleção</a>
+      <a class="ibtn arrow" href="#historia" aria-label="Conhecer nossa história"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <div class="newin" aria-hidden="true">NOVA<br>COLEÇÃO<br><b>VERÃO</b></div>
+
+  <figure class="polaroid">
+    <img src="img/polaroid-hq.jpg" alt="Duas amigas rindo e segurando um vestido florido entre araras de um brechó">
+    <figcaption>onde tudo começou ♡</figcaption>
+  </figure>
+
+  <a class="scroll" href="#historia">NOSSA HISTÓRIA</a>
+</header>
+
+<main>
+  <section class="story" id="historia" aria-labelledby="historia-t">
+    <div class="story__mark" aria-hidden="true">desde os 15</div>
+    <div class="story__wrap">
+      <div class="arch reveal">
+        <img src="img/historia-2k.jpg" alt="Arara dourada com roupas femininas em tons de rosa e nude, ao lado de um pacote rosa com laço dourado" loading="lazy">
+        <img class="badge" src="img/logo.png" alt="" loading="lazy">
+      </div>
+      <div>
+        <div class="eyebrow reveal">NOSSA HISTÓRIA</div>
+        <h2 id="historia-t" class="reveal">Começou muito antes da <em>UseLavi</em> existir</h2>
+        <p class="reveal">Desde os nossos <strong>15 anos</strong>, compartilhávamos o mesmo sonho: ter nossa própria loja. Aos <strong>16</strong>, já demos nossos primeiros passos, tivemos nosso brechó e começamos a descobrir como era transformar esse sonho em realidade.</p>
+        <p class="reveal">O tempo passou, vieram desafios, aprendizados e muitos planos, mas aquele sonho nunca deixou de existir.</p>
+
+        <ol class="timeline reveal">
+          <li><span class="age">15<small> anos</small></span><span class="what">O sonho de ter a nossa própria loja.</span></li>
+          <li><span class="age">16<small> anos</small></span><span class="what">O brechó: nossos primeiros passos.</span></li>
+          <li><span class="age">Hoje</span><span class="what">A loja virtual UseLavi ✨</span></li>
+        </ol>
+
+        <p class="reveal">Mais do que vender roupas, queremos construir algo nosso, compartilhar nossa essência e levar um pouquinho de nós até vocês. A UseLavi carrega uma história, uma amizade e um sonho que começou ainda na adolescência.</p>
+        <p class="sign reveal">Com carinho,<span>das meninas por trás da UseLavi</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Mensagem">
+    <svg class="heart reveal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.8-9.6A5.3 5.3 0 0 1 12 5.6a5.3 5.3 0 0 1 9.8 5.8C19.5 16.3 12 21 12 21Z"/></svg>
+    <p class="reveal">Que seja apenas <em>o começo</em> de tudo aquilo que sempre sonhamos.</p>
+    <a class="pill reveal" href="#colecao">Conhecer a coleção</a>
+  </section>
+</main>
+
+<footer>
+  <div class="f-brand"><img src="img/logo.png" alt=""><span>UseLavi</span></div>
+  <div>Moda feminina · Loja virtual</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
